@@ -1,0 +1,35 @@
+app:
+  jms:
+    brokers:
+      # ═══════════════════════════════════════════════════════════════
+      # BROKER: order
+      # ═══════════════════════════════════════════════════════════════
+      order:
+        url: tcp://localhost:61616
+        username: admin
+        password: admin
+        template:
+          explicit-qos-enabled: false
+          delivery-mode: 2
+          receive-timeout: 1000
+        session:
+          transacted: false
+          acknowledge-mode: 1
+
+        # ─── PUBLISHERS (destination defined inline) ───
+        publishers:
+          orders:
+            destination:
+              name: order.events
+              type: QUEUE
+            explicit-qos-enabled: true
+            time-to-live: 60000
+
+        # ─── LISTENERS (destination defined inline) ───
+        listeners:
+          payment-result:
+            destination:
+              name: payment.results
+              type: QUEUE
+            concurrency: 1
+            max-concurrency: 3

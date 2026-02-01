@@ -1,2 +1,4 @@
-package domain.model;public enum DomainEventType {
+package domain.model;
+
+public interface DomainEventType {
 }
